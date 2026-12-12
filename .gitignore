@@ -1,0 +1,19 @@
+.env
+venv/
+storage/
+storage_demo/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+*.code-workspace
+
+# Eval raw outputs (keep agent_vs_legacy.py + calibration_sims.jsonl tracked)
+eval/eval_run.log
+eval/results_*.jsonl
+eval/results.jsonl
+data/
+.env.docker

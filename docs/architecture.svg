@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" role="img" aria-label="KnowledgeHub system architecture diagram">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="700" fill="#020617"/>
+  <rect x="0" y="0" width="1280" height="700" fill="url(#grid)"/>
+
+  <text x="40" y="48" font-family="monospace" font-size="24" font-weight="bold" fill="#e2e8f0">KnowledgeHub — System Architecture</text>
+  <text x="40" y="74" font-family="monospace" font-size="13" fill="#94a3b8">Multi-document RAG · one shared Chroma index · cited answers · HTTP service layer</text>
+
+  <!-- arrows first (behind boxes) -->
+  <g fill="none" stroke="#94a3b8" stroke-width="1.6">
+    <path d="M 260 165 H 310" marker-end="url(#arr)"/>
+    <path d="M 530 165 H 580" marker-end="url(#arr)"/>
+    <path d="M 820 165 H 870" marker-end="url(#arr)"/>
+    <path d="M 1045 210 V 255 H 490 V 300" marker-end="url(#arr)"/>
+    <path d="M 320 345 H 370" marker-end="url(#arr)"/>
+    <path d="M 610 345 H 660" marker-end="url(#arr)"/>
+    <path d="M 900 345 H 950" marker-end="url(#arr)"/>
+    <path d="M 1085 390 V 462 H 180 V 390" marker-end="url(#arr)"/>
+    <path d="M 360 522 H 410" marker-end="url(#arr)"/>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#94a3b8">
+    <text x="767" y="246" text-anchor="middle">semantic search</text>
+    <text x="925" y="368" text-anchor="middle">JSON chunks</text>
+    <text x="632" y="454" text-anchor="middle">POST /search</text>
+  </g>
+
+  <!-- Ingestion row -->
+  <rect x="40" y="120" width="220" height="90" rx="6" fill="#0f172a"/>
+  <rect x="40" y="120" width="220" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="150" y="156" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">PDF Corpus</text>
+  <text x="150" y="178" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">data/pdfs · 15 documents</text>
+  <text x="150" y="196" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">papers · RFCs · NIST</text>
+
+  <rect x="310" y="120" width="220" height="90" rx="6" fill="#0f172a"/>
+  <rect x="310" y="120" width="220" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="420" y="156" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">Extract</text>
+  <text x="420" y="178" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">src/extract.py</text>
+  <text x="420" y="196" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">PyMuPDF · page text</text>
+
+  <rect x="580" y="120" width="240" height="90" rx="6" fill="#0f172a"/>
+  <rect x="580" y="120" width="240" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="700" y="156" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">Chunking</text>
+  <text x="700" y="178" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">src/chunk.py</text>
+  <text x="700" y="196" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">200 tok · 40 overlap</text>
+
+  <rect x="870" y="120" width="350" height="90" rx="6" fill="#0f172a"/>
+  <rect x="870" y="120" width="350" height="90" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="1045" y="156" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">Chroma Index</text>
+  <text x="1045" y="178" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">src/store.py · storage/</text>
+  <text x="1045" y="196" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">8-field metadata · dedupe</text>
+
+  <!-- Query / service row -->
+  <rect x="40" y="300" width="280" height="90" rx="6" fill="#0f172a"/>
+  <rect x="40" y="300" width="280" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="180" y="336" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">KH Service :8000</text>
+  <text x="180" y="358" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">src/kh_server.py · FastAPI</text>
+  <text x="180" y="376" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">GET /health · POST /search</text>
+
+  <rect x="370" y="300" width="240" height="90" rx="6" fill="#0f172a"/>
+  <rect x="370" y="300" width="240" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="490" y="336" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">HubStore.query</text>
+  <text x="490" y="358" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">src/store.py</text>
+  <text x="490" y="376" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">where pre-filter</text>
+
+  <rect x="660" y="300" width="240" height="90" rx="6" fill="#0f172a"/>
+  <rect x="660" y="300" width="240" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="780" y="336" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">Chunks + Metadata</text>
+  <text x="780" y="358" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">text · source · page</text>
+  <text x="780" y="376" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">top-k retrieval</text>
+
+  <rect x="950" y="300" width="270" height="90" rx="6" fill="#0f172a"/>
+  <rect x="950" y="300" width="270" height="90" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="1085" y="336" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#e2e8f0">Cost-Aware Agent Router</text>
+  <text x="1085" y="358" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">sibling repo · tool client</text>
+  <text x="1085" y="376" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">pr-agent-router · :8001</text>
+
+  <!-- Answer row -->
+  <rect x="40" y="480" width="320" height="84" rx="6" fill="#0f172a"/>
+  <rect x="40" y="480" width="320" height="84" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="200" y="518" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">answer.py (CLI)</text>
+  <text x="200" y="540" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">dedupe · twins · reads Chroma</text>
+
+  <rect x="410" y="480" width="320" height="84" rx="6" fill="#0f172a"/>
+  <rect x="410" y="480" width="320" height="84" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="570" y="518" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#e2e8f0">Cited Answer</text>
+  <text x="570" y="540" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">Groq · every source cited</text>
+
+  <!-- legend -->
+  <g font-family="monospace" font-size="11" fill="#94a3b8">
+    <rect x="40" y="612" width="14" height="14" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="62" y="624">Pipeline / service</text>
+    <rect x="230" y="612" width="14" height="14" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="252" y="624">Index / storage</text>
+    <rect x="410" y="612" width="14" height="14" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="432" y="624">External consumer</text>
+  </g>
+  <text x="40" y="668" font-family="monospace" font-size="11" fill="#64748b">One shared index · metadata pre-filtering · exact + fuzzy dedupe · every source cited</text>
+</svg>
